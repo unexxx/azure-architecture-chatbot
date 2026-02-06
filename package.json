@@ -1,0 +1,22 @@
+{
+  "name": "azure-architecture-chatbot",
+  "version": "1.0.0",
+  "description": "Azure architecture chatbot with MCP server",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start:mcp": "node dist/mcp-server/azure-docs-server.js",
+    "dev": "tsx src/mcp-server/azure-docs-server.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.5.0",
+    "@anthropic-ai/sdk": "^0.32.0",
+    "axios": "^1.7.0",
+    "cheerio": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "tsx": "^4.0.0"
+  }
+}
