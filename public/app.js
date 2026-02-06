@@ -73,7 +73,20 @@ function addMessage(text, role) {
     
     const contentDiv = document.createElement('div');
     contentDiv.className = 'message-content';
-    contentDiv.textContent = text;
+    
+    // Use markdown for assistant messages, plain text for user
+    if (role === 'assistant' && typeof marked !== 'undefined') {
+        // Configure marked options
+        marked.setOptions({
+            breaks: true,
+            gfm: true,
+            headerIds: false,
+            mangle: false
+        });
+        contentDiv.innerHTML = marked.parse(text);
+    } else {
+        contentDiv.textContent = text;
+    }
     
     messageDiv.appendChild(contentDiv);
     chatContainer.appendChild(messageDiv);
@@ -151,7 +164,8 @@ async function loadHistory() {
             const data = await response.json();
             if (data.history && data.history.length > 0) {
                 const chatContainer = document.getElementById('chatContainer');
-                chatContainer.innerHTML = ''; // Clear welcome message
+                // Clear container but keep a welcome message if no history
+                chatContainer.innerHTML = '';
                 
                 data.history.forEach(msg => {
                     addMessage(msg.content, msg.role);
